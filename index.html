@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Machine Manager</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>MACHINE MANAGER</h1>
+
+  <div class="box">
+
+    <!-- HÀNG -->
+    <select id="lineSelect">
+      <option value="">-- CHỌN HÀNG --</option>
+    </select>
+
+    <!-- MODEL -->
+    <select id="modelSelect">
+      <option value="">-- CHỌN MODEL --</option>
+    </select>
+
+    <!-- SAI SỐ -->
+    <select id="errorSelect">
+      <option value="">-- CHỌN SAI SỐ --</option>
+    </select>
+
+  </div>
+
+  <!-- HIỂN THỊ MÁY -->
+  <div class="machine-box">
+
+    <h2>MÁY KHẢ DỤNG</h2>
+
+    <div id="machineList"></div>
+
+  </div>
+
+  <!-- THÊM MÁY -->
+  <div class="add-box">
+
+    <input type="text"
+           id="machineInput"
+           placeholder="Nhập máy VD: B5">
+
+    <button onclick="addMachine()">
+      +
+    </button>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

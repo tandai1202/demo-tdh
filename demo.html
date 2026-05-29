@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Sắp Xếp Máy Sản Xuất</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 HỆ THỐNG QUẢN LÝ & SẮP XẾP MÁY SẢN XUẤT</h1>
+    
+    <div class="grid">
+        <div class="card">
+            <h2>🔍 Tra Cứu Máy Theo Mã Hàng</h2>
+            
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <label for="search-loai-hang">Loại Hàng:</label>
+                    <select id="search-loai-hang" onchange="timKiemMayTongHop()">
+                        <option value="PING">PING</option>
+                        <option value="CLV">CLV</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="flex: 2;">
+                    <label for="search-ma-hang">Nhập Mã Hàng (Ví dụ: BEGO, LILY...):</label>
+                    <input type="text" id="search-ma-hang" placeholder="Gõ mã hàng vào đây..." oninput="timKiemMayTongHop()" style="text-transform: uppercase;">
+                </div>
+            </div>
+
+            <div class="search-result-container">
+                <label>Kết quả sắp xếp máy:</label>
+                <div id="search-result-table-box">
+                    <div class="no-result">Nhập mã hàng để hiển thị danh sách máy tự động.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-none">
+            <h2>➕ Thêm Máy Đã Cài CCT</h2>
+            <form id="add-machine-form">
+                <div class="form-group">
+                    <label for="add-loai-hang">Loại Hàng:</label>
+                    <select id="add-loai-hang" onchange="updateSaiSoCuaFormThem()">
+                        <option value="PING">PING</option>
+                        <option value="CLV">CLV</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="add-ma-hang">Mã Hàng:</label>
+                    <input type="text" id="add-ma-hang" placeholder="Ví dụ: BEGO" required style="text-transform: uppercase;">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-sai-so">Sai Số:</label>
+                    <select id="add-sai-so">
+                        </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="add-ten-may">Tên Máy (Ví dụ: D1, D2):</label>
+                    <input type="text" id="add-ten-may" placeholder="Cách nhau bằng dấu phẩy nếu có nhiều máy" required style="text-transform: uppercase;">
+                </div>
+
+                <button type="submit">Cập Nhật / Thêm Vào Máy</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+        <h2>📋 Toàn Bộ Chương Trình Máy Hiện Có (Cơ Sở Dữ Liệu)</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loại Hàng</th>
+                        <th>Mã Hàng</th>
+                        <th>Sai Số</th>
+                        <th>Danh Sách Máy Có Sẵn CCT</th>
+                        <th style="width: 80px; text-align: center;">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="database-table-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
